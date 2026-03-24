@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatórios • NEXUS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-[#0a0a0f]">
+    <div class="p-6">
+        <h1 class="font-['Orbitron'] text-3xl text-[#00ffff] mb-6">Relatórios</h1>
+        
+        <div class="cyber-panel p-6 mb-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div><label class="block text-[#8a8aaa] mb-2">Data Início</label><input type="date" id="relatorioInicio" class="w-full bg-[rgba(0,0,0,0.5)] border-2 border-[#8a2be2] rounded-lg p-3 text-white"></div>
+                <div><label class="block text-[#8a8aaa] mb-2">Data Fim</label><input type="date" id="relatorioFim" class="w-full bg-[rgba(0,0,0,0.5)] border-2 border-[#8a2be2] rounded-lg p-3 text-white"></div>
+                <div class="flex items-end"><button onclick="gerarRelatorio()" class="cyber-button w-full py-3">GERAR RELATÓRIO</button></div>
+            </div>
+        </div>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+            <div class="cyber-panel p-6"><h3 class="font-['Orbitron'] text-[#00ffff] mb-4">Comparativo Mensal</h3><canvas id="comparativoMensalChart" height="300"></canvas></div>
+            <div class="cyber-panel p-6"><h3 class="font-['Orbitron'] text-[#00ffff] mb-4">Resumo por Categoria</h3><canvas id="resumoCategoriaChart" height="300"></canvas></div>
+        </div>
+        
+        <div class="cyber-panel p-6">
+            <h3 class="font-['Orbitron'] text-[#00ffff] mb-4">Detalhamento</h3>
+            <div class="overflow-x-auto"><table class="w-full"><thead><tr class="border-b border-[rgba(138,43,226,0.3)]"><th class="text-left py-3">Categoria</th><th class="text-right py-3">Receitas</th><th class="text-right py-3">Despesas</th><th class="text-right py-3">Saldo</th></tr></thead><tbody id="detalhamentoRelatorio"></tbody></table></div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

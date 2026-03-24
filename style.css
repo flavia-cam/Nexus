@@ -1,0 +1,79 @@
+:root {
+    --primary: #8a2be2;
+    --primary-dark: #4a0080;
+    --secondary: #00ffff;
+    --accent: #ff00ff;
+    --bg: #0a0a0f;
+    --text: #e0e0ff;
+    --text-dim: #8a8aaa;
+    --neon-shadow: 0 0 10px rgba(138, 43, 226, 0.5);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body { font-family: 'Rajdhani', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
+
+.particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(138, 43, 226, 0.1) 0%, transparent 70%);
+    pointer-events: none;
+    animation: pulse 20s linear infinite;
+}
+
+@keyframes pulse { 0%, 100% { opacity: 0.5; transform: scale(1); } 50% { opacity: 0.8; transform: scale(1.1); } }
+
+.cyber-card {
+    background: rgba(20, 20, 31, 0.9);
+    backdrop-filter: blur(10px);
+    border: 2px solid var(--primary);
+    border-radius: 15px;
+    transition: all 0.3s;
+}
+
+.cyber-card:hover { transform: translateY(-5px); box-shadow: var(--neon-shadow); border-color: var(--secondary); }
+
+.cyber-panel {
+    background: rgba(20, 20, 31, 0.9);
+    backdrop-filter: blur(10px);
+    border: 2px solid var(--primary);
+    border-radius: 20px;
+}
+
+.cyber-button {
+    background: linear-gradient(45deg, var(--primary-dark), var(--primary));
+    border: none;
+    border-radius: 10px;
+    color: var(--text);
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.cyber-button:hover { transform: scale(1.02); box-shadow: var(--neon-shadow); }
+
+.sidebar-link { transition: all 0.3s; }
+.sidebar-link:hover { background: rgba(138, 43, 226, 0.2); border-color: var(--primary); transform: translateX(5px); }
+.sidebar-link.active { background: linear-gradient(45deg, var(--primary-dark), var(--primary)); border-color: var(--secondary); box-shadow: var(--neon-shadow); }
+
+.progresso-bar {
+    width: 100%;
+    height: 20px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid var(--primary);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progresso-fill { height: 100%; transition: width 0.5s; }
+
+.modal { transition: all 0.3s; }
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }

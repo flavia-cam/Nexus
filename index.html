@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS FINANCE • 3049</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-[#0a0a0f]">
+    <div class="particles"></div>
+    
+    <div class="flex">
+        <!-- Sidebar -->
+        <aside class="w-72 bg-[rgba(20,20,31,0.95)] backdrop-blur-xl border-r-2 border-[#8a2be2] min-h-screen fixed left-0 top-0 z-50">
+            <div class="p-6">
+                <div class="text-center mb-8">
+                    <h1 class="font-['Orbitron'] text-2xl font-bold bg-gradient-to-r from-[#8a2be2] to-[#00ffff] bg-clip-text text-transparent">
+                        NEXUS/FIN
+                    </h1>
+                    <div class="text-xs text-[#8a8aaa] mt-2">v.3049 • QUANTUM CORE</div>
+                </div>
+                
+                <nav class="space-y-2">
+                    <a href="dashboard.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-[#e0e0ff] hover:bg-[rgba(138,43,226,0.1)] border border-transparent transition-all">
+                        <span class="text-xl">🏠</span>
+                        <span class="font-['Rajdhani'] font-semibold">Dashboard</span>
+                    </a>
+                    <a href="transacoes.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-[#e0e0ff] hover:bg-[rgba(138,43,226,0.1)] border border-transparent transition-all">
+                        <span class="text-xl">💱</span>
+                        <span class="font-['Rajdhani'] font-semibold">Transações</span>
+                    </a>
+                    <a href="orcamento.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-[#e0e0ff] hover:bg-[rgba(138,43,226,0.1)] border border-transparent transition-all">
+                        <span class="text-xl">💰</span>
+                        <span class="font-['Rajdhani'] font-semibold">Orçamento</span>
+                    </a>
+                    <a href="metas.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-[#e0e0ff] hover:bg-[rgba(138,43,226,0.1)] border border-transparent transition-all">
+                        <span class="text-xl">🎯</span>
+                        <span class="font-['Rajdhani'] font-semibold">Metas</span>
+                    </a>
+                    <a href="contas.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-[#e0e0ff] hover:bg-[rgba(138,43,226,0.1)] border border-transparent transition-all">
+                        <span class="text-xl">💳</span>
+                        <span class="font-['Rajdhani'] font-semibold">Contas & Cartões</span>
+                    </a>
+                    <a href="relatorios.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-[#e0e0ff] hover:bg-[rgba(138,43,226,0.1)] border border-transparent transition-all">
+                        <span class="text-xl">📈</span>
+                        <span class="font-['Rajdhani'] font-semibold">Relatórios</span>
+                    </a>
+                    <a href="configuracoes.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-[#e0e0ff] hover:bg-[rgba(138,43,226,0.1)] border border-transparent transition-all">
+                        <span class="text-xl">⚙️</span>
+                        <span class="font-['Rajdhani'] font-semibold">Configurações</span>
+                    </a>
+                </nav>
+                
+                <div class="absolute bottom-6 left-6 right-6 pt-4 border-t border-[rgba(138,43,226,0.3)]">
+                    <div class="text-center text-xs text-[#8a8aaa]">
+                        <span class="inline-block w-2 h-2 rounded-full bg-green-500 animate-pulse mr-2"></span>
+                        NEXUS ONLINE
+                    </div>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="flex-1 ml-72">
+            <iframe id="pageFrame" src="dashboard.html" class="w-full border-0" style="height: 100vh;"></iframe>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Destacar link ativo
+        document.querySelectorAll('.sidebar-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const href = this.getAttribute('href');
+                document.getElementById('pageFrame').src = href;
+                
+                document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+        
+        // Destacar link atual
+        const currentPage = window.location.pathname.split('/').pop() || 'dashboard.html';
+        document.querySelectorAll('.sidebar-link').forEach(link => {
+            if (link.getAttribute('href') === currentPage) {
+                link.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>
